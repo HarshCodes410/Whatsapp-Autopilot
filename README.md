@@ -1,2 +1,3 @@
 # Whatsapp-Autopilot
-Lightweight local WhatsApp Web campaign helper with Excel contact loading, smart zero-reload chat switching, wait timers, and sent tracking-all inside one browser window.
+
+A clean, local-first WhatsApp Web messaging tool built for small retail shops. Double-click a desktop shortcut to launch a calm, light-mode dashboard in Tab 1 alongside WhatsApp Web in Tab 2-select customers from Excel, personalize messages with {name}, set a safe wait timer, and move through contacts hands-free without tab clutter or repeated page reloads. Uses FastAPI, Pandas, and Playwright with persistent browser login and JSON sent-status tracking.
