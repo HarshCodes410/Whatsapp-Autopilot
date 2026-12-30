@@ -1,0 +1,12 @@
+# Python cache & logs
+__pycache__/
+*.pyc
+server.log
+server_err.log
+
+# Private WhatsApp session & customer data (NEVER commit these!)
+whatsapp_profile/
+sent_history.json
+*.xlsx
+*.xls
+campaign_media/

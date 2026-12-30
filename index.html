@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surbhi Collection — WhatsApp</title>
+  <style>
+    :root {
+      --bg: #fbf9f5;
+      --bg-soft: #f4efe6;
+      --card: #ffffff;
+      --line: #e8e1d5;
+      --line-strong: #d9d0c1;
+
+      --text: #3a3632;
+      --text-soft: #6d665d;
+      --text-muted: #938b80;
+
+      --sage: #3d8c63;
+      --sage-hover: #337955;
+      --sage-soft: #eaf5ee;
+      --sage-border: #c4e1cf;
+      --sage-text: #2c6d4c;
+
+      --amber-bg: #fef7e6;
+      --amber-border: #eed7a1;
+      --amber-text: #8b5c1a;
+
+      --rose-bg: #fdf1f1;
+      --rose-border: #e9c9c9;
+      --rose-text: #9e4747;
+
+      --shadow: 0 10px 30px rgba(112, 96, 74, 0.06);
+      --shadow-sm: 0 2px 6px rgba(112, 96, 74, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 8% 0%, #eff6f1 0%, transparent 45%),
+        radial-gradient(ellipse at 92% 0%, #fdf4e7 0%, transparent 45%),
+        var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand { display: flex; align-items: center; gap: 13px; }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #e7f5ec 0%, #d3ebd9 100%);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-text);
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { margin: 1px 0 0; font-size: 13px; color: var(--text-soft); }
+
+    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .pill-stat {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+    }
+
+    .mini-bar {
+      width: 64px;
+      height: 6px;
+      border-radius: 999px;
+      background: #e4dccd;
+      overflow: hidden;
+    }
+
+    .mini-bar > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #5eb286, var(--sage));
+      transition: width 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    button:hover:not(:disabled) { background: var(--bg-soft); border-color: #cfc4b2; }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-sage {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 13px;
+      box-shadow: 0 5px 14px rgba(61, 140, 99, 0.22);
+    }
+    .btn-sage:hover:not(:disabled) { background: var(--sage-hover); border-color: var(--sage-hover); }
+
+    .btn-soft-sage { background: var(--sage-soft); border-color: var(--sage-border); color: var(--sage-text); }
+    .btn-soft-sage:hover:not(:disabled) { background: #dceddf; }
+
+    .btn-soft-rose { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .btn-soft-rose:hover:not(:disabled) { background: #fae4e4; }
+
+    .btn-xs { font-size: 12.5px; padding: 6px 10px; border-radius: 9px; }
+
+    input, textarea, select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 10px 13px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    input::placeholder, textarea::placeholder { color: var(--text-muted); }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(61, 140, 99, 0.14);
+    }
+
+    main {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 24px;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 20px;
+      flex: 1;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .customers-card {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 134px);
+      min-height: 520px;
+      position: sticky;
+      top: 84px;
+    }
+
+    .cust-head {
+      padding: 16px 16px 12px;
+      background: #faf7f1;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-text);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .sel-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-text);
+    }
+
+    .three-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .three-btns button { padding: 8px 6px; font-size: 12.5px; border-radius: 10px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px;
+      background: #efeae0;
+      padding: 4px;
+      border-radius: 11px;
+    }
+    .tab { border: none; background: transparent; color: var(--text-soft); font-size: 12.5px; padding: 6px 4px; border-radius: 8px; }
+    .tab:hover:not(:disabled) { background: rgba(255, 255, 255, 0.65); }
+    .tab.active { background: var(--card); color: var(--sage-text); box-shadow: var(--shadow-sm); }
+
+    .meta-note { padding: 7px 16px 0; font-size: 12px; color: var(--text-muted); }
+
+    .contact-list { overflow-y: auto; padding: 8px 10px 14px; flex: 1; }
+    .contact-list::-webkit-scrollbar { width: 8px; }
+    .contact-list::-webkit-scrollbar-thumb { background: #dfd7ca; border-radius: 999px; border: 2px solid var(--card); }
+
+    .c-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+      margin-bottom: 2px;
+    }
+    .c-row:hover { background: #f8f5ef; }
+    .c-row.checked { background: #f0f8f3; }
+
+    .c-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--sage);
+      flex-shrink: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .c-info { min-width: 0; flex: 1; }
+    .c-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .c-phone { font-size: 12.5px; color: var(--text-muted); }
+
+    .sent-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 8px 4px 10px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-text);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .sent-chip .x-mark {
+      font-size: 13px;
+      line-height: 1;
+      opacity: 0.7;
+    }
+    .sent-chip:hover {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+      color: var(--rose-text);
+    }
+    .sent-chip:hover .x-mark { opacity: 1; }
+    .c-pick {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .empty { padding: 36px 16px; text-align: center; font-size: 14px; color: var(--text-muted); }
+
+    /* Right side — super clean & fits comfortably on 1 screen! */
+    .right-stack { display: flex; flex-direction: column; gap: 16px; }
+    .pad { padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; }
+
+    textarea#msgInput { min-height: 116px; resize: vertical; line-height: 1.55; font-size: 15px; background: #fffefd; }
+
+    .bubble-area {
+      background: linear-gradient(180deg, #f7f3ea, #f3efe6);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 12px 15px;
+    }
+    .bubble-cap { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .bubble {
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: 15px 15px 4px 15px;
+      padding: 11px 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 14.5px;
+      max-width: 92%;
+      margin-left: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Timer row */
+    .timer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .timer-pills { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+
+    .timer-pill {
+      padding: 9px 15px;
+      border-radius: 11px;
+      background: #faf7f1;
+      border: 1px solid var(--line-strong);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+    .timer-pill.active {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      color: var(--sage-text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .custom-timer { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-soft); }
+    .custom-timer input { width: 70px; padding: 8px 8px; text-align: center; font-weight: 700; }
+
+    .toggle-line { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--text); cursor: pointer; }
+    .toggle-line input { width: 17px; height: 17px; accent-color: var(--sage); margin: 0; }
+
+    /* Send Bar */
+    .send-card {
+      padding: 18px 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8f3eb 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .web-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      background: #faf7f1;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .web-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #c8bfb0; margin-right: 6px; vertical-align: middle; }
+    .web-dot.ready { background: #46a371; }
+    .web-dot.warn { background: #d69e3d; }
+
+    .batch-prog { display: none; flex-direction: column; gap: 5px; }
+    .batch-prog.show { display: flex; }
+    .batch-track { height: 8px; border-radius: 999px; background: #e7dfd1; overflow: hidden; }
+    .batch-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #5eb286, var(--sage)); transition: width 0.25s ease; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+
+    .status {
+      flex: 1;
+      min-width: 240px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .status.ok { background: var(--sage-soft); border-color: var(--sage-border); color: var(--sage-text); }
+    .status.warn { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+
+    .action-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 0 24px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn { border: none; background: transparent; color: var(--text-soft); text-decoration: underline; padding: 0; font-size: 12.5px; font-weight: 500; }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--sage);
+      border-radius: 13px;
+      padding: 12px 17px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(102, 88, 69, 0.14);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+      max-width: 340px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.warn { border-left-color: #d69e3d; background: var(--amber-bg); color: var(--amber-text); }
+
+    @media (max-width: 980px) {
+      main { grid-template-columns: 1fr; }
+      .customers-card { position: static; height: 420px; min-height: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">SC</div>
+        <div>
+          <h1>Surbhi Collection</h1>
+          <p id="subLine">Loading your customer list…</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="pill-stat">
+          <span id="overallText">0 / 0 sent</span>
+          <div class="mini-bar"><div id="overallBar"></div></div>
+        </div>
+        <select id="excelSelect" style="width:auto;max-width:230px;padding:7px 11px;font-size:13px;background:#faf7f1" title="Customer list"></select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Step 1: Customers -->
+    <section class="card customers-card">
+      <div class="cust-head">
+        <div class="row-between">
+          <h2 class="section-title"><span class="step-dot">1</span> Select Customers</h2>
+          <span class="sel-badge" id="selBadge">0 selected</span>
+        </div>
+
+        <input id="searchInput" type="search" placeholder="Search name or mobile number…" oninput="renderList()" />
+
+        <div class="three-btns">
+          <button type="button" class="btn-soft-sage" onclick="selectAll()">Select All</button>
+          <button type="button" onclick="unselectAll()">Unselect All</button>
+          <button type="button" onclick="selectUnsentAll()">Unsent All</button>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="tab active" data-f="all" onclick="setFilter('all')">All (<span id="cAll">0</span>)</button>
+          <button type="button" class="tab" data-f="unsent" onclick="setFilter('unsent')">Unsent (<span id="cUnsent">0</span>)</button>
+          <button type="button" class="tab" data-f="sent" onclick="setFilter('sent')">Sent (<span id="cSent">0</span>)</button>
+        </div>
+
+        <button type="button" id="clearAllSentBtn" class="btn-soft-rose btn-xs" style="width:100%" onclick="resetSentMarks()" disabled>Clear All Sent Badges (0)</button>
+      </div>
+
+      <div class="meta-note" id="metaNote" style="display:none"></div>
+      <div class="contact-list" id="contactList"></div>
+    </section>
+
+    <!-- Right side: Message + Timer + Instant Send -->
+    <div class="right-stack">
+      <section class="card pad">
+        <div class="row-between" style="flex-wrap:wrap">
+          <h2 class="section-title"><span class="step-dot">2</span> Your Message</h2>
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <button type="button" class="btn-xs btn-soft-sage" onclick="insertName()">+ Add {name}</button>
+            <button type="button" class="btn-xs" id="excelMsgBtn" style="display:none" onclick="useExcelMsg()">Use Excel Message</button>
+          </div>
+        </div>
+
+        <textarea id="msgInput" placeholder="Type your message here…">Namaste {name}!
+New collection has arrived at Surbhi Collection, Ahilyanagar.
+Reply here or visit us for photos &amp; rates.</textarea>
+
+        <div class="bubble-area">
+          <div class="bubble-cap" id="previewLabel">Preview</div>
+          <div class="bubble" id="previewText"></div>
+        </div>
+      </section>
+
+      <section class="card pad">
+        <div class="row-between" style="flex-wrap:wrap">
+          <h2 class="section-title"><span class="step-dot">3</span> Wait Timer &amp; Speed</h2>
+          <span style="font-size:12.5px;color:var(--text-muted)">Tip: ~40–50 chats/day keeps your number safe</span>
+        </div>
+
+        <div class="timer-row">
+          <div class="timer-pills" id="timerPills">
+            <button type="button" class="timer-pill" data-sec="3" onclick="setWaitSec(3)">3s</button>
+            <button type="button" class="timer-pill active" data-sec="6" onclick="setWaitSec(6)">6s</button>
+            <button type="button" class="timer-pill" data-sec="10" onclick="setWaitSec(10)">10s</button>
+            <button type="button" class="timer-pill" data-sec="15" onclick="setWaitSec(15)">15s</button>
+          </div>
+
+          <div class="custom-timer">
+            <span>Custom:</span>
+            <input type="number" id="waitInput" min="1" max="120" value="6" onchange="setWaitSec(Number(this.value))" />
+            <span>sec</span>
+          </div>
+        </div>
+
+        <label class="toggle-line">
+          <input type="checkbox" id="autoSendCheck" onchange="savePrefs()" />
+          <span>Auto-press <strong>Send</strong> (off = chats still open automatically, you just press <strong>Enter</strong>)</span>
+        </label>
+      </section>
+
+      <section class="card send-card">
+        <div class="web-bar">
+          <div style="font-size:13.5px;font-weight:600;color:var(--text-soft)">
+            <span class="web-dot" id="webDot"></span>
+            <span id="webLabel">Checking WhatsApp Web…</span>
+          </div>
+          <div style="display:flex;gap:7px">
+            <button type="button" class="btn-xs btn-soft-sage" id="openWaBtn" onclick="openWaTab()">Open WhatsApp Web</button>
+            <button type="button" class="btn-xs" onclick="checkWeb()">Refresh</button>
+          </div>
+        </div>
+
+        <div class="batch-prog" id="batchProg">
+          <div class="row-between" style="font-size:12.5px;font-weight:600;color:var(--text-soft)">
+            <span>Current batch</span>
+            <span id="batchText">0 of 0</span>
+          </div>
+          <div class="batch-track"><div class="batch-fill" id="batchFill"></div></div>
+        </div>
+
+        <div class="action-row">
+          <div class="status" id="statusBox">
+            Select customers on the left, then click <strong>Prepare List</strong>.
+          </div>
+
+          <div class="action-btns">
+            <button type="button" class="btn-xs btn-soft-rose" id="stopBatchBtn" style="display:none" onclick="stopBatch()">Stop</button>
+            <button type="button" class="btn-xs" id="skipBatchBtn" style="display:none" onclick="skipBatch()">Next Now</button>
+            <button type="button" class="btn-sage" id="startBtn" onclick="startBatch()">Start Sending</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>Surbhi Collection &bull; Fast text-only sender. Switches chats inside Tab 2 without reloading.</span>
+    <button type="button" class="link-btn" onclick="stopApp(this)">Close App</button>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const AVATAR_COLORS = [
+      ["#eaf5ee", "#2f6e49"], ["#fdf3e6", "#8c5b22"],
+      ["#edf2fa", "#466086"], ["#f9eef0", "#8a4b56"],
+      ["#f2eef9", "#645084"], ["#e9f5f4", "#2e6d68"],
+    ];
+    const PREFS_KEY = "surbhi_wa_v6";
+
+    let contacts = [];
+    let currentExcel = "";
+    let excelMsg = null;
+    let selected = new Set();
+    let filterMode = "all";
+    let waitSec = 6;
+    let batchPollId = null;
+    let batchRunning = false;
+    let lastKnownSentCount = 0;
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function initials(name) {
+      const p = String(name || "?").trim().split(/\s+/).filter(Boolean);
+      if (!p.length) return "?";
+      return p.length === 1 ? p[0].slice(0, 2).toUpperCase() : (p[0][0] + p[1][0]).toUpperCase();
+    }
+
+    function avatarStyle(name) {
+      let h = 0;
+      for (const ch of String(name || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      const [bg, fg] = AVATAR_COLORS[h % AVATAR_COLORS.length];
+      return `background:${bg};color:${fg}`;
+    }
+
+    function toast(msg, warn = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.toggle("warn", warn);
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function setStatus(html, tone = "") {
+      const el = document.getElementById("statusBox");
+      el.className = "status" + (tone ? ` ${tone}` : "");
+      el.innerHTML = html;
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({
+          excel: currentExcel,
+          waitSec,
+          msg: document.getElementById("msgInput").value,
+          autoSend: document.getElementById("autoSendCheck").checked,
+        }));
+      } catch {}
+    }
+
+    function loadPrefs() {
+      try {
+        const p = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
+        if (p.excel) currentExcel = p.excel;
+        if (p.waitSec >= 1 && p.waitSec <= 120) waitSec = p.waitSec;
+        if (typeof p.msg === "string" && p.msg.trim()) {
+          document.getElementById("msgInput").value = p.msg;
+        }
+        if (typeof p.autoSend === "boolean") {
+          document.getElementById("autoSendCheck").checked = p.autoSend;
+        }
+      } catch {}
+      setWaitSec(waitSec, false);
+    }
+
+    function setWaitSec(sec, persist = true) {
+      waitSec = Math.min(120, Math.max(1, Math.round(Number(sec) || 6)));
+      document.getElementById("waitInput").value = waitSec;
+      document.querySelectorAll(".timer-pill").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.sec) === waitSec);
+      });
+      if (persist) savePrefs();
+    }
+
+    async function loadState(excelName) {
+      const name = excelName !== undefined ? excelName : currentExcel;
+      const q = name ? `?excel_name=${encodeURIComponent(name)}` : "";
+      const res = await fetch(`/api/state${q}`);
+      const data = await res.json();
+      if (!res.ok) {
+        if (name) {
+          currentExcel = "";
+          savePrefs();
+          return loadState("");
+        }
+        return toast(data.detail || "Could not load customer list.", true);
+      }
+
+      currentExcel = data.excel_file;
+      contacts = data.contacts || [];
+      excelMsg = data.default_message || null;
+      savePrefs();
+
+      const es = document.getElementById("excelSelect");
+      es.innerHTML = (data.excel_files || [currentExcel])
+        .map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
+      es.value = currentExcel;
+
+      const unsent = contacts.length - data.sent_count;
+      document.getElementById("subLine").textContent = `${data.excel_file} • ${unsent} left to send`;
+      document.getElementById("overallText").textContent = `${data.sent_count} / ${contacts.length} sent`;
+      document.getElementById("overallBar").style.width =
+        contacts.length ? `${Math.round((data.sent_count / contacts.length) * 100)}%` : "0%";
+      document.getElementById("cAll").textContent = contacts.length;
+      document.getElementById("cUnsent").textContent = unsent;
+      document.getElementById("cSent").textContent = data.sent_count;
+
+      const clearBtn = document.getElementById("clearAllSentBtn");
+      clearBtn.disabled = data.sent_count === 0;
+      clearBtn.textContent = data.sent_count
+        ? `Clear All Sent Badges (${data.sent_count})`
+        : "No Sent Badges to Clear";
+
+      const notes = [];
+      if (data.skipped_invalid) notes.push(`${data.skipped_invalid} invalid skipped`);
+      if (data.skipped_duplicates) notes.push(`${data.skipped_duplicates} duplicates merged`);
+      const mn = document.getElementById("metaNote");
+      mn.style.display = notes.length ? "block" : "none";
+      mn.textContent = notes.length ? "Auto-cleaned: " + notes.join(" • ") : "";
+
+      document.getElementById("excelMsgBtn").style.display = excelMsg ? "inline-flex" : "none";
+
+      const valid = new Set(contacts.map(c => c.phone));
+      selected = new Set([...selected].filter(p => valid.has(p)));
+
+      renderList();
+      renderPreview();
+      refreshStartBtn();
+    }
+
+    function setFilter(f) {
+      filterMode = f;
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.f === f));
+      renderList();
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const rows = contacts.filter(c => {
+        if (filterMode === "unsent" && c.sent) return false;
+        if (filterMode === "sent" && !c.sent) return false;
+        return !q || c.name.toLowerCase().includes(q) || c.display_phone.includes(q) || c.phone.includes(q);
+      });
+
+      const box = document.getElementById("contactList");
+      if (!rows.length) {
+        box.innerHTML = `<div class="empty">No customers here.</div>`;
+      } else {
+        box.innerHTML = rows.map(c => {
+          const chk = selected.has(c.phone);
+          return `
+            <div class="c-row ${chk ? "checked" : ""}">
+              <label class="c-pick">
+                <input type="checkbox" data-phone="${esc(c.phone)}" ${chk ? "checked" : ""} />
+                <span class="avatar" style="${avatarStyle(c.name)}">${esc(initials(c.name))}</span>
+                <span class="c-info">
+                  <div class="c-name">${esc(c.name)}</div>
+                  <div class="c-phone">${esc(c.display_phone)}</div>
+                </span>
+              </label>
+              ${c.sent ? `<button type="button" class="sent-chip" data-unmark="${esc(c.phone)}" title="Remove Sent mark">Sent <span class="x-mark">×</span></button>` : ""}
+            </div>`;
+        }).join("");
+      }
+      document.getElementById("selBadge").textContent = `${selected.size} selected`;
+      refreshStartBtn();
+    }
+
+    document.getElementById("contactList").addEventListener("change", e => {
+      const cb = e.target.closest("input[data-phone]");
+      if (!cb) return;
+      cb.checked ? selected.add(cb.dataset.phone) : selected.delete(cb.dataset.phone);
+      cb.closest(".c-row")?.classList.toggle("checked", cb.checked);
+      document.getElementById("selBadge").textContent = `${selected.size} selected`;
+      renderPreview();
+      refreshStartBtn();
+    });
+
+    document.getElementById("contactList").addEventListener("click", async e => {
+      const btn = e.target.closest("[data-unmark]");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const res = await fetch("/api/unmark-sent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: btn.dataset.unmark }),
+      });
+      if (res.ok) {
+        toast("Marked unsent.");
+        await loadState();
+      }
+    });
+
+    function selectAll() {
+      selected = new Set(contacts.map(c => c.phone));
+      renderList(); renderPreview();
+      toast(`Selected all ${selected.size} customers.`);
+    }
+
+    function unselectAll() {
+      selected.clear();
+      renderList(); renderPreview();
+      toast("Cleared selection.");
+    }
+
+    function selectUnsentAll() {
+      selected = new Set(contacts.filter(c => !c.sent).map(c => c.phone));
+      renderList(); renderPreview();
+      toast(`Selected ${selected.size} unsent customer${selected.size === 1 ? "" : "s"}.`);
+    }
+
+    function renderPreview() {
+      const first = [...selected][0];
+      const sample = contacts.find(c => c.phone === first) || contacts[0];
+      const tpl = document.getElementById("msgInput").value;
+      document.getElementById("previewText").textContent = sample
+        ? tpl.replace(/\{name\}/gi, sample.name)
+        : tpl;
+      document.getElementById("previewLabel").textContent = sample
+        ? `Preview for ${sample.name}` : "Preview";
+    }
+
+    function insertName() {
+      const ta = document.getElementById("msgInput");
+      const s = ta.selectionStart ?? ta.value.length;
+      const e = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.slice(0, s) + "{name}" + ta.value.slice(e);
+      ta.focus();
+      ta.setSelectionRange(s + 6, s + 6);
+      renderPreview(); savePrefs();
+    }
+
+    function useExcelMsg() {
+      if (!excelMsg) return;
+      document.getElementById("msgInput").value = excelMsg;
+      renderPreview(); savePrefs();
+      toast("Loaded message from Excel.");
+    }
+
+    async function checkWeb() {
+      const dot = document.getElementById("webDot");
+      const lbl = document.getElementById("webLabel");
+      const btn = document.getElementById("openWaBtn");
+      try {
+        const res = await fetch("/api/web-status");
+        const d = await res.json();
+        dot.className = "web-dot";
+        if (!d.installed) {
+          dot.classList.add("warn");
+          lbl.textContent = "Fallback mode (Playwright not installed)";
+          btn.textContent = "Open WhatsApp Web";
+        } else if (d.state === "ready") {
+          dot.classList.add("ready");
+          lbl.textContent = `WhatsApp Web ready — zero-reload switching (${d.browser || "browser"})`;
+          btn.textContent = "Switch to Tab";
+        } else if (d.state === "needs_login") {
+          dot.classList.add("warn");
+          lbl.textContent = "Scan QR once in the WhatsApp Web tab";
+          btn.textContent = "Switch to Tab";
+        } else if (d.state === "loading") {
+          lbl.textContent = "WhatsApp Web tab is loading…";
+          btn.textContent = "Switch to Tab";
+        } else {
+          lbl.textContent = "Opens WhatsApp Web in Tab 2 (keep open for instant send)";
+          btn.textContent = "Open WhatsApp Web";
+        }
+      } catch {
+        lbl.textContent = "Server unreachable";
+      }
+    }
+
+    async function openWaTab() {
+      const btn = document.getElementById("openWaBtn");
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/web-open", { method: "POST" });
+        const d = await res.json();
+        if (!res.ok) toast(d.detail || "Could not open WhatsApp Web.", true);
+        else toast(d.state === "ready" ? "Switched to WhatsApp Web tab!" : "Scan QR code once to stay logged in.");
+      } catch {
+        toast("Could not reach server.", true);
+      } finally {
+        btn.disabled = false;
+        await checkWeb();
+      }
+    }
+
+    function refreshStartBtn() {
+      const btn = document.getElementById("startBtn");
+      const stopBtn = document.getElementById("stopBatchBtn");
+      const skipBtn = document.getElementById("skipBatchBtn");
+
+      if (batchRunning) {
+        btn.disabled = true;
+        stopBtn.style.display = "inline-flex";
+        skipBtn.style.display = "inline-flex";
+        return;
+      }
+
+      stopBtn.style.display = "none";
+      skipBtn.style.display = "none";
+      const n = selected.size;
+      if (!n) {
+        btn.disabled = true;
+        btn.textContent = "Select Customers First";
+      } else {
+        btn.disabled = false;
+        btn.textContent = `Start Sending (${n})`;
+      }
+    }
+
+    function updateBatchBar(index, total) {
+      const wrap = document.getElementById("batchProg");
+      if (!total) { wrap.classList.remove("show"); return; }
+      wrap.classList.add("show");
+      document.getElementById("batchText").textContent = `${index} of ${total}`;
+      document.getElementById("batchFill").style.width = `${Math.round((index / total) * 100)}%`;
+    }
+
+    async function startBatch() {
+      const list = contacts
+        .filter(c => selected.has(c.phone))
+        .map(c => ({ name: c.name, phone: c.phone }));
+      if (!list.length) return toast("Please tick at least 1 customer first.", true);
+
+      const autoSend = document.getElementById("autoSendCheck").checked;
+      const btn = document.getElementById("startBtn");
+      btn.disabled = true;
+      btn.textContent = "Starting…";
+      lastKnownSentCount = 0;
+
+      try {
+        const res = await fetch("/api/batch-start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contacts: list,
+            message_template: document.getElementById("msgInput").value,
+            wait_sec: waitSec,
+            auto_send: autoSend,
+          }),
+        });
+        const d = await res.json();
+        if (!res.ok) {
+          refreshStartBtn();
+          setStatus(esc(d.detail || "Could not start."), "warn");
+          return toast(d.detail || "Could not start.", true);
+        }
+        batchRunning = true;
+        updateBatchBar(0, list.length);
+        setStatus(
+          autoSend
+            ? `Started! Auto-sending to <strong>${list.length}</strong> customer${list.length === 1 ? "" : "s"} in Tab 2.`
+            : `Started! Opening Tab 2 — just press <strong>Enter</strong> (or click Send) and each next chat opens automatically!`,
+          "ok"
+        );
+        startBatchPolling();
+      } catch {
+        refreshStartBtn();
+        toast("Helper server is not running. Double-click the desktop shortcut.", true);
+      }
+    }
+
+    async function stopBatch() {
+      try { await fetch("/api/batch-stop", { method: "POST" }); } catch {}
+      toast("Stopping…");
+    }
+
+    async function skipBatch() {
+      try { await fetch("/api/batch-skip", { method: "POST" }); } catch {}
+    }
+
+    function startBatchPolling() {
+      if (batchPollId) clearInterval(batchPollId);
+      pollBatchOnce();
+      batchPollId = setInterval(pollBatchOnce, 900);
+    }
+
+    async function pollBatchOnce() {
+      try {
+        const res = await fetch("/api/batch-status");
+        const st = await res.json();
+        const btn = document.getElementById("startBtn");
+
+        if (st.total > 0) updateBatchBar(st.index, st.total);
+
+        if (st.sent_count !== lastKnownSentCount) {
+          lastKnownSentCount = st.sent_count;
+          await loadState();
+        }
+
+        if (st.running) {
+          batchRunning = true;
+          if (st.phase === "waiting_send") {
+            btn.textContent = `Waiting for Enter (${st.index}/${st.total})`;
+            document.getElementById("skipBatchBtn").textContent = "Skip →";
+            setStatus(`<strong>${esc(st.current_name)}</strong> is ready in Tab 2 — just press <strong>Enter</strong> or click Send!`, "ok");
+          } else if (st.phase === "countdown") {
+            btn.textContent = `Next in ${st.countdown}s…`;
+            document.getElementById("skipBatchBtn").textContent = "Next Now";
+            setStatus(`${esc(st.last_message)} &bull; Opening next in <strong>${st.countdown}s</strong>…`, "ok");
+          } else {
+            btn.textContent = `Opening ${st.index}/${st.total}…`;
+            setStatus(esc(st.last_message || "Working…"), "ok");
+          }
+          refreshStartBtn();
+        } else {
+          if (batchPollId) { clearInterval(batchPollId); batchPollId = null; }
+          const wasRunning = batchRunning;
+          batchRunning = false;
+          refreshStartBtn();
+          if (wasRunning || st.phase === "done" || st.phase === "stopped" || st.phase === "error") {
+            await loadState();
+            const tone = st.phase === "done" ? "ok" : "warn";
+            setStatus(esc(st.last_message || "Done."), tone);
+            if (st.phase === "done") toast(st.last_message || "All done!");
+          }
+        }
+      } catch {}
+    }
+
+    let clearConfirmTimer = null;
+    let stopConfirmTimer = null;
+
+    async function resetSentMarks() {
+      const btn = document.getElementById("clearAllSentBtn");
+      const sentNow = contacts.filter(c => c.sent).length;
+      if (!sentNow) return;
+
+      // Inline 2-click confirm (no browser popup that Chrome/Playwright can block)
+      if (!clearConfirmTimer) {
+        btn.textContent = `Click again to clear all ${sentNow} Sent?`;
+        clearConfirmTimer = setTimeout(() => {
+          clearConfirmTimer = null;
+          const n = contacts.filter(c => c.sent).length;
+          btn.disabled = n === 0;
+          btn.textContent = n ? `Clear All Sent Badges (${n})` : "No Sent Badges to Clear";
+        }, 4000);
+        return;
+      }
+
+      clearTimeout(clearConfirmTimer);
+      clearConfirmTimer = null;
+      btn.disabled = true;
+      btn.textContent = "Clearing…";
+
+      try {
+        const res = await fetch("/api/reset-history", { method: "POST" });
+        if (!res.ok) {
+          toast("Could not clear Sent badges.", true);
+          return;
+        }
+        await loadState();
+        toast(`Cleared all ${sentNow} Sent badge${sentNow === 1 ? "" : "s"}.`);
+      } catch {
+        toast("Could not reach the server.", true);
+      }
+    }
+
+    async function stopApp(btnEl) {
+      if (!stopConfirmTimer) {
+        const old = btnEl ? btnEl.textContent : "Close App";
+        if (btnEl) btnEl.textContent = "Click again to close app";
+        stopConfirmTimer = setTimeout(() => {
+          stopConfirmTimer = null;
+          if (btnEl) btnEl.textContent = old;
+        }, 4000);
+        return;
+      }
+      clearTimeout(stopConfirmTimer);
+      stopConfirmTimer = null;
+      try { await fetch("/api/shutdown", { method: "POST" }); } catch {}
+      setStatus("App stopped. Double-click your desktop shortcut anytime to open again.", "ok");
+    }
+
+    // Events
+    document.getElementById("msgInput").addEventListener("input", () => { renderPreview(); savePrefs(); });
+    document.getElementById("excelSelect").addEventListener("change", async e => {
+      if (batchRunning) await stopBatch();
+      selected.clear(); updateBatchBar(0, 0);
+      await loadState(e.target.value);
+      setStatus(`Loaded <strong>${esc(e.target.value)}</strong>.`);
+    });
+
+    // Init
+    loadPrefs();
+    loadState();
+    checkWeb();
+    // Resume live status bar if a batch is already running
+    fetch("/api/batch-status").then(r => r.json()).then(st => {
+      if (st && st.running) startBatchPolling();
+    }).catch(() => {});
+  </script>
+</body>
+</html>
