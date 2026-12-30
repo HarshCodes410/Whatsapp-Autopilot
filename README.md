@@ -50,6 +50,3 @@ Double-click a launcher to open a calm, light-mode dashboard in **Tab 1** alongs
 - `sent_history.json` (sent history)
 - `campaign_media/`, `server.log`, `server_err.log`
 
-## Disclaimer
-
-Use responsibly with customers who expect to hear from you. Keep daily volumes modest with wait timers between messages to stay safe on WhatsApp.
